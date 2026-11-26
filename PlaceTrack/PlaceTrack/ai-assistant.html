@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sam - AI Career Assistant | PlaceTrack</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <a href="index.html" class="brand">
+            <span class="brand-mark">PT</span>
+            PlaceTrack
+        </a>
+
+        <nav class="side-nav">
+
+            <div class="side-label">Menu</div>
+
+            <a href="dashboard.html" class="side-link">
+                <span class="ic">🏠</span> Dashboard
+            </a>
+
+            <a href="opportunities.html" class="side-link">
+                <span class="ic">🏢</span> Opportunities
+            </a>
+
+            <a href="applications.html" class="side-link">
+                <span class="ic">📋</span> My Applications
+            </a>
+
+            <a href="interviews.html" class="side-link">
+                <span class="ic">🎤</span> Tests &amp; Interviews
+            </a>
+
+            <a href="preparation.html" class="side-link">
+                <span class="ic">📈</span> Preparation
+            </a>
+
+            <a href="study-hub.html" class="side-link">
+                <span class="ic">📚</span> Study Hub
+            </a>
+
+            <a href="calendar.html" class="side-link">
+                <span class="ic">📅</span> Calendar
+            </a>
+
+            <a href="ai-assistant.html" class="side-link active">
+                <span class="ic">🤖</span> Sam AI Assistant
+            </a>
+
+            <a href="profile.html" class="side-link">
+                <span class="ic">👤</span> Profile
+            </a>
+
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-foot">
+
+            <div class="side-user">
+
+                <div class="side-avatar">S</div>
+
+                <div>
+                    <div class="side-user-name" data-user-name>
+                        Student
+                    </div>
+
+                    <div class="side-user-role">
+                        Talking with Sam
+                    </div>
+                </div>
+
+            </div>
+
+            <button class="btn btn-outline btn-sm btn-block" data-logout>
+                Log Out
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main Area -->
+    <div class="main-area">
+
+        <!-- Topbar -->
+        <div class="topbar">
+
+            <div class="flex items-center gap-12">
+
+                <button class="menu-btn" aria-label="Toggle sidebar">
+                    ☰
+                </button>
+
+                <h1>Sam - AI Career Assistant</h1>
+
+            </div>
+
+            <div class="topbar-actions">
+
+                <span class="badge badge-selected">
+                    Sam | PlaceTrack AI
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- Page Body -->
+        <div class="page-body">
+
+            <div class="ai-layout">
+
+
+                <!-- Chat Panel -->
+                <div class="panel ai-chat-panel">
+
+                    <div class="panel-head">
+
+                        <div>
+
+                            <h2>Sam - Your AI Assistant</h2>
+
+                            <p class="panel-subtitle">
+                                Your personal assistant for placements,
+                                interviews, coding, resumes and learning.
+                            </p>
+
+                        </div>
+
+                        <span class="badge badge-selected" id="ai-status">
+                            Checking...
+                        </span>
+
+                    </div>
+
+
+                    <!-- Chat Messages -->
+                    <div
+                        id="chat-messages"
+                        class="chat-messages"
+                        aria-live="polite"
+                    >
+
+                        <div class="chat-message bot">
+
+                            <div class="chat-avatar">
+                                S
+                            </div>
+
+                            <div class="chat-bubble">
+                                Hi! I'm Sam, your AI assistant at PlaceTrack.
+
+                                I can help you with programming,
+                                interview preparation, career guidance,
+                                study questions and resume improvement.
+
+                                What would you like to learn today?
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Quick Prompts -->
+                    <div class="quick-prompts">
+
+                        <button
+                            class="btn btn-outline btn-sm"
+                            data-prompt="Create a 14-day Java interview preparation plan for me."
+                        >
+                            Java plan
+                        </button>
+
+                        <button
+                            class="btn btn-outline btn-sm"
+                            data-prompt="Give me 10 SQL interview questions with short answers."
+                        >
+                            SQL questions
+                        </button>
+
+                        <button
+                            class="btn btn-outline btn-sm"
+                            data-prompt="Analyze my profile and tell me what skills I should improve for placements."
+                        >
+                            Analyze profile
+                        </button>
+
+                        <button
+                            class="btn btn-outline btn-sm"
+                            data-prompt="Give me a 7-day aptitude and coding preparation schedule."
+                        >
+                            7-day plan
+                        </button>
+
+                    </div>
+
+
+                    <!-- Chat Input -->
+                    <form id="ai-form" class="ai-input-row">
+
+                        <textarea
+                            id="ai-input"
+                            rows="2"
+                            placeholder="Ask Sam anything..."
+                            required
+                        ></textarea>
+
+                        <button
+                            class="btn btn-primary"
+                            type="submit"
+                            id="ai-send"
+                        >
+                            Send
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- Student Profile Panel -->
+                <div class="panel">
+
+                    <div class="panel-head">
+
+                        <h2>How Sam uses your profile</h2>
+
+                    </div>
+
+
+                    <div class="panel-body">
+
+                        <div class="ai-context-card">
+
+                            <strong>Student context</strong>
+
+                            <div
+                                id="ai-profile-summary"
+                                class="text-muted"
+                                style="margin-top:8px"
+                            >
+                                Loading student profile...
+                            </div>
+
+                        </div>
+
+
+                        <div class="ai-note">
+
+                            <strong>Secure connection:</strong>
+
+                            <p style="margin-top:8px">
+                                Sam uses your authenticated student
+                                account. Your Gemini API key is
+                                securely stored on the backend.
+                            </p>
+
+                        </div>
+
+
+                        <div class="ai-context-card" style="margin-top:16px">
+
+                            <strong>What you can ask Sam</strong>
+
+                            <ul style="margin-top:10px; padding-left:20px">
+
+                                <li>Career guidance</li>
+
+                                <li>Technical interview questions</li>
+
+                                <li>HR interview preparation</li>
+
+                                <li>Resume improvement tips</li>
+
+                                <li>Java, Python, SQL and DSA</li>
+
+                                <li>Internship preparation plans</li>
+
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Scripts -->
+<script src="js/main.js"></script>
+<script src="js/gemini.js"></script>
+
+</body>
+</html>

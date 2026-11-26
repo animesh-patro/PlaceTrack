@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Analyzer | PlaceTrack</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        body {
+            background: #f5f6f8;
+            color: #202b3c;
+        }
+
+        .resume-container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 35px 30px;
+        }
+
+        .page-heading {
+            margin-bottom: 28px;
+        }
+
+        .page-heading h1 {
+            font-size: 25px;
+            font-weight: 650;
+            color: #17263c;
+            margin: 0 0 7px;
+        }
+
+        .page-heading p {
+            font-size: 14px;
+            color: #758093;
+            margin: 0;
+        }
+
+        .section-card {
+            background: #fff;
+            border: 1px solid #e3e6eb;
+            border-radius: 9px;
+            padding: 25px;
+            margin-bottom: 22px;
+        }
+
+        .section-title {
+            font-size: 17px;
+            font-weight: 650;
+            color: #24334a;
+            margin: 0 0 7px;
+        }
+
+        .section-subtitle {
+            font-size: 13px;
+            color: #7b8493;
+            margin: 0 0 22px;
+        }
+
+        /* Upload section */
+
+        .upload-area {
+            display: block;
+            border: 1px dashed #b9c1ce;
+            border-radius: 7px;
+            background: #fafbfc;
+            text-align: center;
+            padding: 38px 20px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .upload-area:hover {
+            border-color: #6558d9;
+            background: #f9f8ff;
+        }
+
+        .upload-symbol {
+            width: 45px;
+            height: 45px;
+            margin: 0 auto 13px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f0efff;
+            color: #6256d5;
+            border-radius: 8px;
+            font-size: 22px;
+        }
+
+        .upload-area h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #28364a;
+            margin: 0 0 7px;
+        }
+
+        .upload-area p {
+            color: #8992a0;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .upload-area input {
+            display: none;
+        }
+
+        .file-name {
+            margin-top: 12px !important;
+            color: #6256d5 !important;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .upload-details {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+            color: #8992a0;
+            font-size: 12px;
+        }
+
+        .analyze-btn {
+            margin-top: 20px;
+            background: #6256d5;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 12px 22px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .analyze-btn:hover:not(:disabled) {
+            background: #5045bd;
+        }
+
+        .analyze-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .status-message {
+            font-size: 13px;
+            color: #737e8e;
+            margin-top: 13px;
+        }
+
+        /* Report */
+
+        #resume-result {
+            display: none;
+        }
+
+        .report-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .report-heading h2 {
+            font-size: 18px;
+            font-weight: 650;
+            color: #24334a;
+            margin: 0;
+        }
+
+        .report-status {
+            font-size: 11px;
+            color: #287a4b;
+            background: #eaf6ee;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .score-note {
+            font-size: 12px;
+            color: #8992a0;
+            margin: 0 0 20px;
+        }
+
+        #analysis-content {
+            background: #fff;
+            border: 1px solid #e8eaf0;
+            border-radius: 6px;
+            padding: 22px;
+            color: #465266;
+            font-size: 14px;
+            line-height: 1.85;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .page-footer {
+            text-align: center;
+            color: #9aa2ae;
+            font-size: 12px;
+            padding: 10px 0;
+        }
+
+        @media(max-width: 600px) {
+            .resume-container {
+                padding: 22px 14px;
+            }
+
+            .section-card {
+                padding: 18px;
+            }
+
+            .page-heading h1 {
+                font-size: 21px;
+            }
+
+            .upload-details {
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="resume-container">
+
+    <header class="page-heading">
+        <h1>Resume Analyzer</h1>
+        <p>Analyze your resume and improve your placement readiness with AI-powered feedback.</p>
+    </header>
+
+    <!-- Upload Section -->
+    <section class="section-card">
+
+        <h2 class="section-title">Upload Resume</h2>
+
+        <p class="section-subtitle">
+            Upload your latest resume to receive a detailed evaluation.
+        </p>
+
+        <label class="upload-area" for="resume-file">
+
+            <div class="upload-symbol">↑</div>
+
+            <h3>Choose a PDF file or browse</h3>
+
+            <p>Upload your resume in PDF format</p>
+
+            <p id="file-name" class="file-name">
+                No file selected
+            </p>
+
+            <input
+                type="file"
+                id="resume-file"
+                accept=".pdf,application/pdf"
+            >
+
+        </label>
+
+        <div class="upload-details">
+            <span>PDF format</span>
+            <span>Maximum file size: 5 MB</span>
+            <span>Secure AI analysis</span>
+        </div>
+
+        <button id="analyze-btn" class="analyze-btn">
+            Analyze Resume
+        </button>
+
+        <p id="resume-status" class="status-message" role="status"></p>
+
+    </section>
+
+    <!-- Analysis Results -->
+    <section id="resume-result" class="section-card">
+
+        <div class="report-heading">
+            <h2>Resume Analysis Report</h2>
+            <span class="report-status">Analysis Complete</span>
+        </div>
+
+        <p class="score-note">
+            AI-generated evaluation. Scores are estimates, not official ATS results.
+        </p>
+
+        <div id="analysis-content"></div>
+
+    </section>
+
+    <footer class="page-footer">
+        PlaceTrack | Resume Analysis
+    </footer>
+
+</main>
+
+<script src="js/main.js"></script>
+<script src="js/resume-analyzer.js"></script>
+
+</body>
+</html>
