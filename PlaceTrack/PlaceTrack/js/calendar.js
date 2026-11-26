@@ -2,7 +2,7 @@
 /* PlaceTrack — Student Calendar */
 
 const PT_CAL_KEY = "pt_calendar_events";
-const PT_API_URL = "http://localhost:5000/api";
+const PT_API_URL = "https://placetrack-backend-8v0l.onrender.com/api";
 
 let ptCalDate = new Date();
 let ptAdminCalendarEvents = [];

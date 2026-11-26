@@ -4,7 +4,7 @@
    MongoDB-connected opportunities, search, filters, Save and Apply.
    ========================================================================== */
 
-const PT_OPP_API = "http://localhost:5000/api";
+const PT_OPP_API = "https://placetrack-backend-8v0l.onrender.com/api";
 
 let ptDatabaseOpportunities = [];
 let ptAppliedOpportunityIds = new Set();

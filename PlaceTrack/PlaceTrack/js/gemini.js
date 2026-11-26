@@ -1,7 +1,7 @@
 
 /* PlaceTrack AI Assistant - Backend Integration */
 
-const PT_AI_URL = "http://localhost:5000/api/ai/chat";
+const PT_AI_URL = "https://placetrack-backend-8v0l.onrender.com/api/ai/chat";
 
 function ptEscape(text) {
     const div = document.createElement("div");

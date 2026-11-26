@@ -1,7 +1,7 @@
 
 /* PlaceTrack — MongoDB Applications */
 
-const API_URL = "http://localhost:5000/api/applications";
+const API_URL = "https://placetrack-backend-8v0l.onrender.com/api/applications";
 
 const PT_STATUS_ORDER = [
   "Saved",

@@ -1,5 +1,5 @@
 
-const RESUME_API_URL = "http://localhost:5000/api/resume";
+const RESUME_API_URL = "https://placetrack-backend-8v0l.onrender.com/api/resume";
 const HISTORY_API_URL = `${RESUME_API_URL}/history`;
 
 document.addEventListener("DOMContentLoaded", () => {

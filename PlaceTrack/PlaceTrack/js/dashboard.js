@@ -6,7 +6,7 @@
 
 /* ---------------- API Configuration ---------------- */
 
-const PT_API = "http://localhost:5000/api";
+const PT_API = "https://placetrack-backend-8v0l.onrender.com/api";
 
 function ptGetToken() {
   return sessionStorage.getItem("pt_token");

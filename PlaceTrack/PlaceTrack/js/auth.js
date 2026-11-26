@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             try {
                 const response = await fetch(
-                    "http://localhost:5000/api/auth/login",
+                    "https://placetrack-backend-8v0l.onrender.com/api/admin/login",
                     {
                         method: "POST",
                         headers: {
@@ -120,7 +120,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             try {
                 const response = await fetch(
-                    "http://localhost:5000/api/admin/login",
+                   "https://placetrack-backend-8v0l.onrender.com/api/admin/login",
                     {
                         method: "POST",
                         headers: {
