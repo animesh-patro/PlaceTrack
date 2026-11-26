@@ -1,5 +1,5 @@
 
-const Student = require("../models/Student");
+const Student = require("../models/student");
 
 // Get logged-in student's profile
 const getStudentProfile = async (req, res) => {
