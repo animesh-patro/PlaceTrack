@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,15 +12,22 @@
 <div class="app-shell">
   <aside class="sidebar">
     <a href="index.html" class="brand"><span class="brand-mark">PT</span> PlaceTrack</a>
+
     <nav class="side-nav">
       <div class="side-label">Menu</div>
+
       <a href="dashboard.html" class="side-link"><span class="ic">🏠</span> Dashboard</a>
       <a href="opportunities.html" class="side-link"><span class="ic">🏢</span> Opportunities</a>
       <a href="applications.html" class="side-link"><span class="ic">📋</span> My Applications</a>
       <a href="interviews.html" class="side-link"><span class="ic">🎤</span> Tests &amp; Interviews</a>
       <a href="preparation.html" class="side-link"><span class="ic">📈</span> Preparation</a>
-      <a href="study-hub.html" class="side-link"><span class="ic">📚</span> Study Hub</a><a href="calendar.html" class="side-link"><span class="ic">📅</span> Calendar</a><a href="ai-assistant.html" class="side-link"><span class="ic">🤖</span> AI Assistant</a><a href="profile.html" class="side-link"><span class="ic">👤</span> Profile</a>
+      <a href="study-hub.html" class="side-link"><span class="ic">📚</span> Study Hub</a>
+      <a href="calendar.html" class="side-link"><span class="ic">📅</span> Calendar</a>
+      <a href="ai-assistant.html" class="side-link"><span class="ic">🤖</span> AI Assistant</a>
+      <a href="resume-analyzer.html" class="side-link"><span class="ic">📄</span> Resume Analyzer</a>
+      <a href="profile.html" class="side-link"><span class="ic">👤</span> Profile</a>
     </nav>
+
     <div class="sidebar-foot">
       <div class="side-user">
         <div class="side-avatar">S</div>
@@ -46,11 +54,16 @@
     <div class="page-body">
       <div class="two-col">
         <div class="panel">
-          <div class="panel-head"><h2>Upcoming Tests</h2></div>
+          <div class="panel-head">
+            <h2>Upcoming Tests</h2>
+          </div>
           <div class="panel-body" id="interviews-tests"></div>
         </div>
+
         <div class="panel">
-          <div class="panel-head"><h2>Upcoming Interviews</h2></div>
+          <div class="panel-head">
+            <h2>Upcoming Interviews</h2>
+          </div>
           <div class="panel-body" id="interviews-list"></div>
         </div>
       </div>
@@ -62,12 +75,16 @@
   <div class="modal-box">
     <button class="modal-close" data-modal-close>×</button>
     <h3>Add Event</h3>
-    <p class="text-muted" style="margin-bottom:16px;">Log a test or interview so it shows up on your dashboard.</p>
+    <p class="text-muted" style="margin-bottom:16px;">
+      Log a test or interview so it shows up on your dashboard.
+    </p>
+
     <form id="add-event-form" novalidate>
       <div class="field">
         <label for="ev-company">Company</label>
         <input type="text" id="ev-company" placeholder="e.g. Microsoft" required>
       </div>
+
       <div class="field">
         <label for="ev-type">Event Type</label>
         <select id="ev-type">
@@ -76,20 +93,24 @@
           <option>HR Interview</option>
         </select>
       </div>
+
       <div class="field-row">
         <div class="field">
           <label for="ev-date">Date</label>
           <input type="date" id="ev-date" required>
         </div>
+
         <div class="field">
           <label for="ev-time">Time</label>
           <input type="text" id="ev-time" placeholder="e.g. 10:00 AM">
         </div>
       </div>
+
       <div class="field">
         <label for="ev-notes">Notes</label>
         <textarea id="ev-notes" placeholder="Anything to remember for this round..."></textarea>
       </div>
+
       <button type="submit" class="btn btn-primary btn-block">Save Event</button>
     </form>
   </div>

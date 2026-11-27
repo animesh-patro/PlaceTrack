@@ -227,77 +227,138 @@
 
 <body>
 
-<main class="resume-container">
+<div class="app-shell">
 
-    <header class="page-heading">
-        <h1>Resume Analyzer</h1>
-        <p>Analyze your resume and improve your placement readiness with AI-powered feedback.</p>
-    </header>
+    <!-- Student Sidebar -->
+    <aside class="sidebar">
 
-    <!-- Upload Section -->
-    <section class="section-card">
-
-        <h2 class="section-title">Upload Resume</h2>
-
-        <p class="section-subtitle">
-            Upload your latest resume to receive a detailed evaluation.
-        </p>
-
-        <label class="upload-area" for="resume-file">
-
-            <div class="upload-symbol">↑</div>
-
-            <h3>Choose a PDF file or browse</h3>
-
-            <p>Upload your resume in PDF format</p>
-
-            <p id="file-name" class="file-name">
-                No file selected
-            </p>
-
-            <input
-                type="file"
-                id="resume-file"
-                accept=".pdf,application/pdf"
-            >
-
-        </label>
-
-        <div class="upload-details">
-            <span>PDF format</span>
-            <span>Maximum file size: 5 MB</span>
-            <span>Secure AI analysis</span>
+        <div class="sidebar-brand">
+            <h2>PlaceTrack</h2>
         </div>
 
-        <button id="analyze-btn" class="analyze-btn">
-            Analyze Resume
-        </button>
+        <nav class="sidebar-nav">
 
-        <p id="resume-status" class="status-message" role="status"></p>
+            <a href="dashboard.html" class="side-link">
+                <span class="ic">📊</span> Dashboard
+            </a>
 
-    </section>
+            <a href="opportunities.html" class="side-link">
+                <span class="ic">💼</span> Opportunities
+            </a>
 
-    <!-- Analysis Results -->
-    <section id="resume-result" class="section-card">
+            <a href="applications.html" class="side-link">
+                <span class="ic">📁</span> My Applications
+            </a>
 
-        <div class="report-heading">
-            <h2>Resume Analysis Report</h2>
-            <span class="report-status">Analysis Complete</span>
-        </div>
+            <a href="interviews.html" class="side-link">
+                <span class="ic">🎤</span> Tests & Interviews
+            </a>
 
-        <p class="score-note">
-            AI-generated evaluation. Scores are estimates, not official ATS results.
-        </p>
+            <a href="preparation.html" class="side-link">
+                <span class="ic">📚</span> Preparation
+            </a>
 
-        <div id="analysis-content"></div>
+            <a href="study-hub.html" class="side-link">
+                <span class="ic">🎓</span> Study Hub
+            </a>
 
-    </section>
+            <a href="calendar.html" class="side-link">
+                <span class="ic">📅</span> Calendar
+            </a>
 
-    <footer class="page-footer">
-        PlaceTrack | Resume Analysis
-    </footer>
+            <a href="ai-assistant.html" class="side-link">
+                <span class="ic">🤖</span> AI Assistant
+            </a>
 
-</main>
+            <a href="resume-analyzer.html" class="side-link active">
+                <span class="ic">📄</span> Resume Analyzer
+            </a>
+
+            <a href="profile.html" class="side-link">
+                <span class="ic">👤</span> Profile
+            </a>
+
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-area">
+
+        <main class="resume-container">
+
+            <header class="page-heading">
+                <h1>Resume Analyzer</h1>
+                <p>Analyze your resume and improve your placement readiness with AI-powered feedback.</p>
+            </header>
+
+            <!-- Upload Section -->
+            <section class="section-card">
+
+                <h2 class="section-title">Upload Resume</h2>
+
+                <p class="section-subtitle">
+                    Upload your latest resume to receive a detailed evaluation.
+                </p>
+
+                <label class="upload-area" for="resume-file">
+
+                    <div class="upload-symbol">↑</div>
+
+                    <h3>Choose a PDF file or browse</h3>
+
+                    <p>Upload your resume in PDF format</p>
+
+                    <p id="file-name" class="file-name">
+                        No file selected
+                    </p>
+
+                    <input
+                        type="file"
+                        id="resume-file"
+                        accept=".pdf,application/pdf"
+                    >
+
+                </label>
+
+                <div class="upload-details">
+                    <span>PDF format</span>
+                    <span>Maximum file size: 5 MB</span>
+                    <span>Secure AI analysis</span>
+                </div>
+
+                <button id="analyze-btn" class="analyze-btn">
+                    Analyze Resume
+                </button>
+
+                <p id="resume-status" class="status-message" role="status"></p>
+
+            </section>
+
+            <!-- Analysis Results -->
+            <section id="resume-result" class="section-card">
+
+                <div class="report-heading">
+                    <h2>Resume Analysis Report</h2>
+                    <span class="report-status">Analysis Complete</span>
+                </div>
+
+                <p class="score-note">
+                    AI-generated evaluation. Scores are estimates, not official ATS results.
+                </p>
+
+                <div id="analysis-content"></div>
+
+            </section>
+
+            <footer class="page-footer">
+                PlaceTrack | Resume Analysis
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
 
 <script src="js/main.js"></script>
 <script src="js/resume-analyzer.js"></script>
