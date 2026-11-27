@@ -311,11 +311,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 
+
 /* =========================================================
    ADMIN REGISTRATION
    ========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
+
     const form = document.getElementById("admin-register-form");
 
     if (!form) return;
@@ -386,11 +388,12 @@ document.addEventListener("DOMContentLoaded", () => {
             form.reset();
 
             setTimeout(() => {
-                window.location.href = "PlaceTrack/admin-login.html";
+                window.location.href = "admin-login.html";
             }, 1500);
 
         } catch (error) {
             console.error("Admin Registration Error:", error);
+
             message.style.color = "red";
             message.textContent =
                 error.message || "Unable to connect to server.";
@@ -400,5 +403,5 @@ document.addEventListener("DOMContentLoaded", () => {
             button.textContent = "Create Admin Account";
         }
     });
-});
 
+});
