@@ -310,3 +310,95 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 });
+
+/* =========================================================
+   ADMIN REGISTRATION
+   ========================================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("admin-register-form");
+
+    if (!form) return;
+
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById("admin-reg-name").value.trim();
+        const email = document.getElementById("admin-reg-email").value.trim();
+        const password = document.getElementById("admin-reg-password").value;
+        const confirmPassword = document.getElementById("admin-reg-confirm").value;
+
+        const message = document.getElementById("admin-register-message");
+        const button = form.querySelector('button[type="submit"]');
+
+        message.textContent = "";
+        message.style.color = "";
+
+        if (name.length < 2) {
+            message.textContent = "Please enter your full name.";
+            return;
+        }
+
+        if (!ptIsEmail(email)) {
+            message.textContent = "Please enter a valid email address.";
+            return;
+        }
+
+        if (password.length < 6) {
+            message.textContent = "Password must contain at least 6 characters.";
+            return;
+        }
+
+        if (password !== confirmPassword) {
+            message.textContent = "Passwords do not match.";
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Creating Account...";
+
+        try {
+            const response = await fetch(
+                "https://placetrack-backend-8v0l.onrender.com/api/admin/register",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        password
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Admin registration failed.");
+            }
+
+            message.style.color = "green";
+            message.textContent =
+                "Admin account created successfully! Redirecting to login...";
+
+            form.reset();
+
+            setTimeout(() => {
+                window.location.href = "PlaceTrack/admin-login.html";
+            }, 1500);
+
+        } catch (error) {
+            console.error("Admin Registration Error:", error);
+            message.style.color = "red";
+            message.textContent =
+                error.message || "Unable to connect to server.";
+
+        } finally {
+            button.disabled = false;
+            button.textContent = "Create Admin Account";
+        }
+    });
+});
+
