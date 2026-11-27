@@ -1,10 +1,153 @@
 
 /* ==========================================================================
    PlaceTrack — auth.js
-   Backend-connected student and admin authentication.
+   Backend-connected student registration, student login and admin login.
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
+
+    /* ---------------- Student Registration ---------------- */
+
+    const registerForm = document.getElementById("register-form");
+
+    if (registerForm) {
+        registerForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            let valid = true;
+
+            const name = document.getElementById("reg-fullname");
+            const email = document.getElementById("reg-email");
+            const password = document.getElementById("reg-password");
+            const confirmPassword = document.getElementById("reg-confirm");
+            const college = document.getElementById("reg-college");
+            const branch = document.getElementById("reg-branch");
+            const cgpa = document.getElementById("reg-cgpa");
+            const graduationYear = document.getElementById("reg-gradyear");
+
+            const fields = [
+                name, email, password, confirmPassword,
+                college, branch, cgpa, graduationYear
+            ];
+
+            fields.forEach(field => ptClearError(field));
+
+            if (name.value.trim().length < 2) {
+                ptShowError(name, "Enter your full name.");
+                valid = false;
+            }
+
+            if (!ptIsEmail(email.value.trim())) {
+                ptShowError(email, "Enter a valid email address.");
+                valid = false;
+            }
+
+            if (password.value.length < 6) {
+                ptShowError(password, "Password must be at least 6 characters.");
+                valid = false;
+            }
+
+            if (password.value !== confirmPassword.value) {
+                ptShowError(confirmPassword, "Passwords do not match.");
+                valid = false;
+            }
+
+            if (!college.value.trim()) {
+                ptShowError(college, "Enter your college name.");
+                valid = false;
+            }
+
+            if (!branch.value) {
+                ptShowError(branch, "Select your branch.");
+                valid = false;
+            }
+
+            const cgpaValue = Number(cgpa.value);
+
+            if (
+                cgpa.value.trim() === "" ||
+                !Number.isFinite(cgpaValue) ||
+                cgpaValue < 0 ||
+                cgpaValue > 10
+            ) {
+                ptShowError(cgpa, "Enter a CGPA between 0 and 10.");
+                valid = false;
+            }
+
+            const gradYearValue = Number(graduationYear.value);
+
+            if (
+                graduationYear.value.trim() === "" ||
+                !Number.isInteger(gradYearValue) ||
+                gradYearValue < 2024 ||
+                gradYearValue > 2030
+            ) {
+                ptShowError(graduationYear, "Enter a valid graduation year.");
+                valid = false;
+            }
+
+            if (!valid) return;
+
+            const submitButton = registerForm.querySelector(
+                'button[type="submit"]'
+            );
+
+            submitButton.disabled = true;
+            submitButton.textContent = "Creating Account...";
+
+            try {
+                const response = await fetch(
+                    "https://placetrack-backend-8v0l.onrender.com/api/auth/register",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            name: name.value.trim(),
+                            email: email.value.trim(),
+                            password: password.value,
+                            college: college.value.trim(),
+                            branch: branch.value,
+                            cgpa: cgpaValue,
+                            graduationYear: gradYearValue
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    ptToast(data.message || "Registration failed.", "error");
+                    return;
+                }
+
+                ptToast(
+                    "Account created successfully! Please log in.",
+                    "success"
+                );
+
+                registerForm.reset();
+
+                setTimeout(() => {
+                    window.location.href = "login.html";
+                }, 1200);
+
+            } catch (error) {
+                console.error("Student Registration Error:", error);
+
+                ptToast(
+                    "Cannot connect to server. Please try again.",
+                    "error"
+                );
+
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = "Create Account";
+            }
+        });
+    }
+
 
     /* ---------------- Student Login ---------------- */
 
@@ -64,7 +207,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     return;
                 }
 
-                // Store student authentication details
                 sessionStorage.setItem("pt_token", data.token);
                 sessionStorage.setItem("pt_user_name", data.student.name);
                 sessionStorage.setItem("pt_user_email", data.student.email);
@@ -120,7 +262,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             try {
                 const response = await fetch(
-                   "https://placetrack-backend-8v0l.onrender.com/api/admin/login",
+                    "https://placetrack-backend-8v0l.onrender.com/api/admin/login",
                     {
                         method: "POST",
                         headers: {
@@ -145,7 +287,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     return;
                 }
 
-                // Store admin authentication details
                 sessionStorage.setItem("pt_token", data.token);
                 sessionStorage.setItem("pt_user_name", data.admin.name);
                 sessionStorage.setItem("pt_user_email", data.admin.email);
